@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#160d29">
+
+    <title>Our Little Universe ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="stars"></div>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="navbar">
+
+        <button class="brand" data-open="home">
+            P & S <span>♡</span>
+        </button>
+
+        <nav>
+            <button data-open="chapters">Our Story</button>
+            <button data-open="gallery">Memories</button>
+            <button data-open="letter">Letter</button>
+        </nav>
+
+        <button id="musicBtn" aria-label="Play music">
+            ♫
+        </button>
+
+    </header>
+
+
+    <!-- WELCOME SCREEN -->
+
+    <section class="screen active" id="home">
+
+        <div class="welcome">
+
+            <p class="eyebrow">A LITTLE UNIVERSE OF US</p>
+
+            <h1>Parv <span>&</span> Shreya</h1>
+
+            <p class="subtitle">
+                From two strangers on Snapchat
+                to something worth remembering forever.
+            </p>
+
+            <div class="heart">♥</div>
+
+            <p>Our journey began on</p>
+
+            <h2>25 August 2024</h2>
+
+            <div class="counter">
+
+                <div><strong id="days">0</strong><small>Days</small></div>
+                <div><strong id="hours">0</strong><small>Hours</small></div>
+                <div><strong id="minutes">0</strong><small>Minutes</small></div>
+                <div><strong id="seconds">0</strong><small>Seconds</small></div>
+
+            </div>
+
+            <button class="primary" data-open="chapters">
+                Enter Our Universe ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHAPTER MENU -->
+
+    <section class="screen" id="chapters">
+
+        <div class="page-content">
+
+            <p class="eyebrow">EVERY LOVE HAS A STORY</p>
+
+            <h2>Our Journey</h2>
+
+            <p class="subtitle">
+                Choose a chapter and relive a little piece of us.
+            </p>
+
+            <div class="chapter-grid" id="chapterGrid"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STORY READER -->
+
+    <section class="screen" id="story">
+
+        <div class="page-content">
+
+            <button class="back-btn" data-open="chapters">
+                ← All Chapters
+            </button>
+
+            <p class="eyebrow" id="storyChapter"></p>
+
+            <h2 id="storyTitle"></h2>
+
+            <p class="story-date" id="storyDate"></p>
+
+            <div class="story-layout">
+
+                <div class="story-photo" id="storyPhoto"></div>
+
+                <div class="story-text">
+
+                    <h3 id="storyHeading"></h3>
+
+                    <div id="storyParagraphs"></div>
+
+                    <blockquote id="storyQuote"></blockquote>
+
+                </div>
+
+            </div>
+
+            <div class="story-navigation">
+
+                <button id="previousBtn">← Previous</button>
+
+                <button class="primary" id="nextBtn">
+                    Next Memory →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMORY GALLERY -->
+
+    <section class="screen" id="gallery">
+
+        <div class="page-content">
+
+            <button class="back-btn" data-open="chapters">
+                ← All Chapters
+            </button>
+
+            <p class="eyebrow">OUR LITTLE MEMORY VAULT</p>
+
+            <h2>Little Pieces Of Us</h2>
+
+            <p class="subtitle">
+                A collection of moments that deserve
+                to be remembered.
+            </p>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+
+            <div class="special-album-banner">
+
+    <div>
+        <p>MORE THAN JUST SIX MEMORIES</p>
+
+        <h3>Our Special Moments ♡</h3>
+
+        <p>
+            Explore our photographs and videos together.
+        </p>
+    </div>
+
+    <button class="primary" data-open="special-moments">
+        Open Our Album →
+    </button>
+
+</div>
+
+        </div>
+
+    </section>
+
+
+
+<!-- OUR SPECIAL MOMENTS ALBUM -->
+
+<section class="screen" id="special-moments">
+
+    <div class="page-content">
+
+        <button class="back-btn" data-open="gallery">
+            ← Back to Memory Vault
+        </button>
+
+        <p class="eyebrow">EVERY MOMENT MATTERS</p>
+
+        <h2>Our Special Moments ♡</h2>
+
+        <p class="subtitle">
+            Photographs, videos, laughter and little pieces
+            of our life together.
+        </p>
+
+        <div class="album-filters">
+
+            <button class="album-filter active"
+                    data-filter="all">
+                All
+            </button>
+
+            <button class="album-filter"
+                    data-filter="photo">
+                Photos
+            </button>
+
+            <button class="album-filter"
+                    data-filter="video">
+                Videos
+            </button>
+
+        </div>
+
+        <div class="album-grid" id="albumGrid"></div>
+
+    </div>
+
+</section>
+
+
+<!-- PHOTO AND VIDEO VIEWER -->
+
+<dialog id="albumDialog" class="album-dialog">
+
+    <button id="closeAlbum"
+            class="album-close"
+            aria-label="Close viewer">
+        ×
+    </button>
+
+    <p id="albumCount"></p>
+
+    <div id="albumMedia"></div>
+
+    <h3 id="albumTitle"></h3>
+
+    <p id="albumCaption"></p>
+
+    <div class="album-controls">
+
+        <button id="albumPrevious"
+                aria-label="Previous memory">
+            ←
+        </button>
+
+        <span>♡</span>
+
+        <button id="albumNext"
+                aria-label="Next memory">
+            →
+        </button>
+
+    </div>
+
+</dialog>
+
+
+    <!-- LOVE LETTER -->
+
+    <section class="screen" id="letter">
+
+        <div class="page-content letter-page">
+
+            <button class="back-btn" data-open="chapters">
+                ← All Chapters
+            </button>
+
+            <p class="eyebrow">SOMETHING FROM MY HEART</p>
+
+            <h2>To My Shreya...</h2>
+
+            <p class="subtitle">
+                Some feelings deserve more than a message.
+            </p>
+
+            <button class="envelope" id="openLetter">
+
+                <span class="envelope-heart">♥</span>
+
+                <span class="envelope-text">
+                    For Shreya, with love.
+                </span>
+
+            </button>
+
+            <p class="hint">Click the envelope to open it</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL SURPRISE -->
+
+   <!-- FINAL ROMANTIC SURPRISE -->
+
+<section class="screen" id="final">
+
+    <div class="page-content final-page">
+
+        <p class="eyebrow">ONE LAST LITTLE THING</p>
+
+        <h2>Our Story Isn't Over...</h2>
+
+        <p class="subtitle">
+            There are still memories to make,
+            places to explore and dreams to share.
+        </p>
+
+        <div class="gift-wrapper" id="giftWrapper">
+
+            <button id="surpriseBtn"
+                    class="romantic-gift"
+                    aria-label="Open romantic surprise">
+
+                <span class="gift-icon">🎁</span>
+
+                <span class="gift-text">
+                    A little surprise for you
+                </span>
+
+                <span class="gift-hint">
+                    Tap to open ♡
+                </span>
+
+            </button>
+
+        </div>
+
+        <div id="surpriseMessage" hidden>
+
+            <div class="surprise-photo">
+
+                <!-- Replace this with your favourite photo -->
+
+                <img src="images/we.jpg"
+                     alt="Parv and Shreya">
+
+            </div>
+
+            <p class="surprise-eyebrow">
+                MY FAVOURITE PERSON
+            </p>
+
+            <h2>It's You, Shreya. Always You.</h2>
+
+            <p class="surprise-text">
+
+                Out of everyone in this world,
+                somehow our paths crossed.
+
+                <br><br>
+
+                From a random Snapchat conversation
+                to finally being together in the same place,
+                you became someone I never want to forget.
+
+                <br><br>
+
+                I don't know what every chapter
+                of our future will look like.
+
+                But I know that I want to keep
+                making beautiful memories with you.
+
+            </p>
+
+            <div class="promise-card">
+
+                <span>♡</span>
+
+                <h3>My Little Promise</h3>
+
+                <p>
+                    To cherish our memories,
+                    appreciate the little things,
+                    and keep choosing us.
+                </p>
+
+            </div>
+
+            <p class="surprise-signature">
+                With all my love,<br>
+                Parv ♡
+            </p>
+
+            <button class="primary" id="replayStory">
+                Relive Our Story ↻
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- POPUP VIEWER -->
+
+    <dialog id="memoryDialog">
+
+        <button class="close-dialog" aria-label="Close">
+            ×
+        </button>
+
+        <div id="dialogContent"></div>
+
+    </dialog>
+
+
+    <!-- OPTIONAL BACKGROUND MUSIC -->
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <footer>
+        Made with love • P & S ♡
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
